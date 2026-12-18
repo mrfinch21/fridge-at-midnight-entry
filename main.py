@@ -10,6 +10,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate self-check: one sentence, 1-280 chars incl. newline.
+    assert "\n" not in LINE and 1 <= len(LINE) + 1 <= 280 and LINE.strip()
+    assert LINE.count(".") == 1 and "midnight" in LINE
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE + "\n", encoding="utf-8")
